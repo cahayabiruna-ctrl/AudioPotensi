@@ -7,62 +7,121 @@
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
 
     <style>
         :root {
-            --primary-color: #26a69a; /* Teal Accent */
-            --primary-hover: #00796b;
+            --primary-color: #4db6ac; /* Teal Accent - lebih cerah */
+            --primary-hover: #26a69a;
             --background-color: #121212;
             --container-bg: #1e1e1e;
             --text-primary: #e0e0e0;
             --text-secondary: #a0a0a0;
             --border-color: #333333;
             --shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-            --highlight-bg: rgba(38, 166, 154, 0.1);
+            --highlight-bg: rgba(77, 182, 172, 0.08);
+        }
+
+        /* --- GENERAL --- */
+        html, body {
+            height: 100%;
+            overflow: hidden; /* Mencegah scroll saat splash screen aktif */
         }
 
         body {
             font-family: 'Inter', sans-serif;
-            line-height: 1.7;
-            color: var(--text-primary);
             background-color: var(--background-color);
             margin: 0;
-            padding: 20px;
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
         }
 
-        .container {
+        /* --- SPLASH SCREEN (SUDAH DIPERBAIKI) --- */
+        #splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--background-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: opacity 0.8s ease-out, visibility 0.8s;
+            padding: 25px; /* Sedikit padding agar tidak mepet di tepi */
+            box-sizing: border-box; /* Pastikan padding tidak menambah ukuran */
+        }
+
+        #splash-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .splash-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            color: #ffffff;
+            line-height: 1.2;
+            margin: 0 0 2.5rem 0; /* Jarak bawah ke tombol */
+            max-width: 800px;
+            text-align: center; /* KUNCI PERBAIKAN: Teks menjadi rata tengah */
+        }
+
+        #enter-button {
+            background-color: var(--primary-color);
+            color: #ffffff;
+            border: none;
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            box-shadow: 0 4px 15px rgba(77, 182, 172, 0.2);
+        }
+
+        #enter-button:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-3px);
+        }
+        
+        /* --- MAIN CONTAINER --- */
+        .main-container {
+            display: none; /* Awalnya disembunyikan */
             max-width: 900px;
-            margin: 40px auto;
+            margin: 0 auto;
+            padding: 40px 20px;
+            height: 100vh;
+            overflow-y: auto;
+            box-sizing: border-box;
+        }
+        
+        /* --- Kustomisasi Scrollbar --- */
+        .main-container::-webkit-scrollbar {
+            width: 8px;
+        }
+        .main-container::-webkit-scrollbar-track {
+            background: var(--container-bg);
+        }
+        .main-container::-webkit-scrollbar-thumb {
+            background-color: var(--primary-color);
+            border-radius: 10px;
+            border: 2px solid var(--container-bg);
+        }
+
+        .content-wrapper {
             background-color: var(--container-bg);
             padding: 40px 50px;
             border-radius: 16px;
-            box-shadow: var(--shadow);
             border: 1px solid var(--border-color);
         }
 
-        header {
-            text-align: center;
-            margin-bottom: 40px;
-        }
-
-        h1 {
-            font-size: 2.8em;
-            font-weight: 700;
-            margin: 0;
-            color: #ffffff;
-        }
-
-        .speaker-info {
-            font-size: 1.2em;
-            color: var(--text-secondary);
-            margin-top: 10px;
-        }
-
+        header { text-align: center; margin-bottom: 40px; }
+        h1 { font-size: 2.8em; font-weight: 700; margin: 0; color: #ffffff; }
+        .speaker-info { font-size: 1.2em; color: var(--text-secondary); margin-top: 10px; }
+        
         .audio-player-section {
             background-color: #242424;
             border-radius: 12px;
@@ -70,134 +129,135 @@
             margin: 40px 0;
             border: 1px solid var(--border-color);
         }
-
-        #visualizer {
-            width: 100%;
-            height: 120px;
-            display: block;
-            margin-bottom: 25px;
-        }
-
-        audio {
-            width: 100%;
-            outline: none;
-        }
-
+        #visualizer { width: 100%; height: 120px; display: block; margin-bottom: 25px; }
+        audio { width: 100%; outline: none; }
+        
         h2 {
-            font-size: 1.8em;
-            font-weight: 600;
-            color: #ffffff;
+            font-size: 1.8em; font-weight: 600; color: #ffffff;
             border-bottom: 2px solid var(--primary-color);
-            padding-bottom: 10px;
-            margin-bottom: 25px;
+            padding-bottom: 10px; margin-bottom: 35px;
         }
 
-        .timestamp-list {
+        /* --- TIMELINE TIMESTAMP --- */
+        .timeline {
             list-style: none;
             padding: 0;
+            position: relative;
+            padding-left: 30px; /* Ruang untuk garis dan titik */
+            margin-left: 20px;
         }
 
-        .timestamp-list li {
-            display: flex;
-            align-items: center;
-            padding: 18px 15px;
-            border-bottom: 1px solid var(--border-color);
+        .timeline:before {
+            content: '';
+            position: absolute;
+            top: 5px;
+            bottom: 5px;
+            left: 0;
+            width: 2px;
+            background-color: var(--border-color);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding: 8px 0 24px 25px;
             cursor: pointer;
-            transition: background-color 0.2s ease;
-            border-radius: 8px;
-        }
-        
-        .timestamp-list li:last-child {
-            border-bottom: none;
         }
 
-        .timestamp-list li:hover {
-            background-color: #2c2c2c;
-        }
-
-        .timestamp-list li.active {
-            background-color: var(--highlight-bg);
-            font-weight: 500;
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            left: -38px; /* (30px padding kiri) + (20px margin kiri) - (titik) */
+            top: 15px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: var(--text-secondary);
+            border: 2px solid var(--container-bg);
+            transition: background-color 0.3s ease;
         }
         
-        .timestamp-list li.active .timestamp-icon,
-        .timestamp-list li.active .timestamp-time,
-        .timestamp-list li.active .timestamp-desc {
+        .timeline-item.active:before {
+            background-color: var(--primary-color);
+        }
+        
+        .timeline-item.active .timeline-time {
             color: var(--primary-color);
         }
+        
+        .timeline-item:hover:before {
+             background-color: var(--primary-hover);
+        }
 
-        .timestamp-icon {
+        .timeline-time {
+            font-weight: 700;
+            color: var(--text-primary);
+            display: block;
+            margin-bottom: 4px;
             font-size: 1.1em;
+            transition: color 0.3s ease;
+        }
+        .timeline-desc {
             color: var(--text-secondary);
-            width: 30px;
-            text-align: center;
-            margin-right: 15px;
-            transition: color 0.2s ease;
+            font-size: 1em;
         }
 
-        .timestamp-time {
-            font-weight: 600;
-            color: var(--text-secondary);
-            width: 80px;
-            flex-shrink: 0;
-            transition: color 0.2s ease;
-        }
-
-        .timestamp-desc {
-            color: var(--text-secondary);
-            flex-grow: 1;
-            transition: color 0.2s ease;
-        }
-
-        footer {
-            text-align: center;
-            margin-top: 50px;
-            font-size: 0.9em;
-            color: #777;
-        }
+        footer { text-align: center; margin-top: 50px; font-size: 0.9em; color: #777; }
     </style>
 </head>
 <body>
 
-    <div class="container">
-        <header>
-            <h1>Kekuatan Daftar Nama</h1>
-            <p class="speaker-info">Sebuah Sesi Motivasi oleh Deka Sonjaya</p>
-        </header>
+    <div id="splash-screen">
+        <h1 class="splash-title">Siapkah kamu? Rahasia spektakuler ini bisa mengubah perjalananmu!</h1>
+        <button id="enter-button">
+            Masuk ke Materi
+        </button>
+    </div>
 
-        <section class="audio-player-section">
-            <canvas id="visualizer"></canvas>
-            <audio id="audioPlayer" controls crossorigin="anonymous">
-                <source src="daftar_nama(2).mp3" type="audio/mpeg">
-                Browser Anda tidak mendukung elemen audio.
-            </audio>
-        </section>
+    <div class="main-container" id="main-content">
+        <div class="content-wrapper">
+            <header>
+                <h1>Kekuatan Daftar Nama</h1>
+                <p class="speaker-info">Sebuah Sesi Motivasi oleh Deka Sonjaya</p>
+            </header>
 
-        <section class="transcript-section">
-            <h2>Babak & Penanda Waktu</h2>
-            <ul class="timestamp-list" id="timestamps">
-                <li data-time="0"><i class="timestamp-icon fa-solid fa-circle-play"></i><span class="timestamp-time">00:00</span> <span class="timestamp-desc">Pembukaan dan Salam Semangat</span></li>
-                <li data-time="42"><i class="timestamp-icon fa-solid fa-lightbulb"></i><span class="timestamp-time">00:42</span> <span class="timestamp-desc">Pengenalan Topik Utama: <strong>Daftar Nama</strong></span></li>
-                <li data-time="71"><i class="timestamp-icon fa-solid fa-map-location-dot"></i><span class="timestamp-time">01:11</span> <span class="timestamp-desc">Paradigma Baru: Daftar Nama sebagai Peta Harta Karun</span></li>
-                <li data-time="110"><i class="timestamp-icon fa-solid fa-pen-ruler"></i><span class="timestamp-time">01:50</span> <span class="timestamp-desc">Mengapa Daftar Nama <strong>HARUS Ditulis</strong></span></li>
-                <li data-time="152"><i class="timestamp-icon fa-solid fa-brain"></i><span class="timestamp-time">02:32</span> <span class="timestamp-desc">Membunuh Monster Bernama <em>Mental Block</em></span></li>
-                <li data-time="171"><i class="timestamp-icon fa-solid fa-bullseye"></i><span class="timestamp-time">02:51</span> <span class="timestamp-desc">4 Tujuan Strategis dari Daftar Nama</span></li>
-                <li data-time="272"><i class="timestamp-icon fa-solid fa-rocket"></i><span class="timestamp-time">04:32</span> <span class="timestamp-desc">Keuntungan Terbesar: Ledakan Kepercayaan Diri</span></li>
-                <li data-time="314"><i class="timestamp-icon fa-solid fa-users-gear"></i><span class="timestamp-time">05:14</span> <span class="timestamp-desc">Kekuatan Duplikasi untuk Pertumbuhan Tim</span></li>
-                <li data-time="343"><i class="timestamp-icon fa-solid fa-hand-fist"></i><span class="timestamp-time">05:43</span> <span class="timestamp-desc">Tantangan & Panggilan untuk Bertindak (Call to Action)</span></li>
-                <li data-time="418"><i class="timestamp-icon fa-solid fa-flag-checkered"></i><span class="timestamp-time">06:58</span> <span class="timestamp-desc">Salam Penutup</span></li>
-            </ul>
-        </section>
+            <section class="audio-player-section">
+                <canvas id="visualizer"></canvas>
+                <audio id="audioPlayer" controls crossorigin="anonymous">
+                    <source src="daftar_nama(2).mp3" type="audio/mpeg">
+                    Browser Anda tidak mendukung elemen audio.
+                </audio>
+            </section>
 
-        <footer>
-            <p>&copy; 2025 | Didesain untuk Pembelajaran & Motivasi.</p>
-        </footer>
+            <section class="transcript-section">
+                <h2>Alur Pembahasan</h2>
+                <ul class="timeline" id="timestamps">
+                    <li class="timeline-item" data-time="0"><span class="timeline-time">00:00</span> <span class="timeline-desc">Pembukaan dan Salam Semangat</span></li>
+                    <li class="timeline-item" data-time="42"><span class="timeline-time">00:42</span> <span class="timeline-desc">Pengenalan Topik Utama: <strong>Daftar Nama</strong></span></li>
+                    <li class="timeline-item" data-time="71"><span class="timeline-time">01:11</span> <span class="timeline-desc">Paradigma Baru: Daftar Nama sebagai Peta Harta Karun</span></li>
+                    <li class="timeline-item" data-time="110"><span class="timeline-time">01:50</span> <span class="timeline-desc">Mengapa Daftar Nama <strong>HARUS Ditulis</strong></span></li>
+                    <li class="timeline-item" data-time="152"><span class="timeline-time">02:32</span> <span class="timeline-desc">Membunuh Monster Bernama <em>Mental Block</em></span></li>
+                    <li class="timeline-item" data-time="171"><span class="timeline-time">02:51</span> <span class="timeline-desc">4 Tujuan Strategis dari Daftar Nama</span></li>
+                    <li class="timeline-item" data-time="272"><span class="timeline-time">04:32</span> <span class="timeline-desc">Keuntungan Terbesar: Ledakan Kepercayaan Diri</span></li>
+                    <li class="timeline-item" data-time="314"><span class="timeline-time">05:14</span> <span class="timeline-desc">Kekuatan Duplikasi untuk Pertumbuhan Tim</span></li>
+                    <li class="timeline-item" data-time="343"><span class="timeline-time">05:43</span> <span class="timeline-desc">Tantangan & Panggilan untuk Bertindak</span></li>
+                    <li class="timeline-item" data-time="418"><span class="timeline-time">06:58</span> <span class="timeline-desc">Salam Penutup</span></li>
+                </ul>
+            </section>
+
+            <footer>
+                <p>&copy; 2025 | Didesain untuk Pembelajaran & Motivasi.</p>
+            </footer>
+        </div>
     </div>
 
     <script>
         document.addEventListener('DOMContentLoaded', function() {
+            // --- Elemen DOM ---
+            const splashScreen = document.getElementById('splash-screen');
+            const enterButton = document.getElementById('enter-button');
+            const mainContent = document.getElementById('main-content');
             const audioPlayer = document.getElementById('audioPlayer');
-            const timestampItems = document.querySelectorAll('#timestamps li');
+            const timestampItems = document.querySelectorAll('.timeline-item');
             const canvas = document.getElementById('visualizer');
             const canvasCtx = canvas.getContext('2d');
 
@@ -205,19 +265,39 @@
             let analyser;
             let isApiInitialized = false;
 
-            // --- Timestamp Click & Highlight Logic ---
+            // --- Logika Tombol Masuk & Fullscreen ---
+            enterButton.addEventListener('click', () => {
+                // Sembunyikan splash screen dengan efek fade out
+                splashScreen.classList.add('hidden');
+                
+                // Tampilkan konten utama
+                mainContent.style.display = 'block';
+                document.body.style.overflow = 'hidden'; // Tetap hidden untuk layout
+                mainContent.style.overflowY = 'auto'; // Aktifkan scroll hanya untuk container
+
+                // Minta fullscreen
+                document.documentElement.requestFullscreen().catch(err => {
+                    console.log(`Error attempting to enable full-screen mode: ${err.message} (${err.name})`);
+                });
+
+                // Autoplay audio untuk pengalaman imersif
+                // Browser mungkin memblokir ini, tetapi patut dicoba setelah interaksi pengguna
+                audioPlayer.play().catch(e => console.log("Autoplay was prevented.", e));
+            });
+
+            // --- Logika Timestamp ---
             timestampItems.forEach(item => {
                 item.addEventListener('click', function() {
                     const time = this.getAttribute('data-time');
                     audioPlayer.currentTime = time;
-                    audioPlayer.play(); // This will also trigger the visualizer setup
+                    audioPlayer.play();
                 });
             });
 
             audioPlayer.addEventListener('timeupdate', function() {
                 const currentTime = audioPlayer.currentTime;
                 let activeItem = null;
-                // Find the last timestamp that is before the current time
+
                 for (let i = timestampItems.length - 1; i >= 0; i--) {
                     const itemTime = parseInt(timestampItems[i].getAttribute('data-time'));
                     if (currentTime >= itemTime) {
@@ -232,18 +312,17 @@
                 }
             });
 
-            // --- Audio Visualizer Logic (REVISED & FIXED) ---
+            // --- Logika Audio Visualizer ---
             function initializeAudioApi() {
-                // Create audio context and nodes
+                if (isApiInitialized) return;
+                
                 audioContext = new (window.AudioContext || window.webkitAudioContext)();
                 const source = audioContext.createMediaElementSource(audioPlayer);
                 analyser = audioContext.createAnalyser();
 
-                // Connect the nodes
                 source.connect(analyser);
                 analyser.connect(audioContext.destination);
 
-                // Setup analyser properties
                 analyser.fftSize = 256;
                 const bufferLength = analyser.frequencyBinCount;
                 const dataArray = new Uint8Array(bufferLength);
@@ -253,20 +332,16 @@
             }
             
             function renderFrame(bufferLength, dataArray) {
-                // Loop the rendering
                 requestAnimationFrame(() => renderFrame(bufferLength, dataArray));
-
                 analyser.getByteFrequencyData(dataArray);
-
                 canvasCtx.clearRect(0, 0, canvas.width, canvas.height);
 
                 const barWidth = (canvas.width / bufferLength) * 1.5;
                 let x = 0;
                 
-                // Create a gradient for the bars
                 const gradient = canvasCtx.createLinearGradient(0, 0, 0, canvas.height);
-                gradient.addColorStop(0, '#26a69a');   // Teal top
-                gradient.addColorStop(1, '#004d40');   // Darker teal bottom
+                gradient.addColorStop(0, '#4db6ac');
+                gradient.addColorStop(1, '#121212');
                 canvasCtx.fillStyle = gradient;
 
                 for (let i = 0; i < bufferLength; i++) {
@@ -276,12 +351,10 @@
                 }
             }
 
-            // Event listener to initialize and resume the AudioContext
             audioPlayer.addEventListener('play', () => {
                 if (!isApiInitialized) {
                     initializeAudioApi();
                 } else if (audioContext.state === 'suspended') {
-                    // Resume the context if it was suspended by the browser
                     audioContext.resume();
                 }
             });
