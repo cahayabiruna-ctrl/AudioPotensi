@@ -265,24 +265,28 @@
             let analyser;
             let isApiInitialized = false;
 
-            // --- Logika Tombol Masuk & Fullscreen ---
+            // --- Logika Tombol Masuk & Fullscreen (Kompatibel iOS & Android) ---
             enterButton.addEventListener('click', () => {
-                // Sembunyikan splash screen dengan efek fade out
-                splashScreen.classList.add('hidden');
+                // LANGKAH 1: Inisialisasi Audio API SECARA LANGSUNG saat tombol diklik.
+                if (!isApiInitialized) {
+                    initializeAudioApi();
+                } else if (audioContext.state === 'suspended') {
+                    audioContext.resume();
+                }
+
+                // LANGKAH 2: Mainkan audio setelah API dijamin aktif.
+                audioPlayer.play().catch(e => console.log("Gagal memutar audio:", e));
                 
-                // Tampilkan konten utama
+                // LANGKAH 3: Sembunyikan splash screen dan tampilkan konten utama.
+                splashScreen.classList.add('hidden');
                 mainContent.style.display = 'block';
-                document.body.style.overflow = 'hidden'; // Tetap hidden untuk layout
-                mainContent.style.overflowY = 'auto'; // Aktifkan scroll hanya untuk container
+                document.body.style.overflow = 'hidden';
+                mainContent.style.overflowY = 'auto';
 
-                // Minta fullscreen
+                // LANGKAH 4: Minta fullscreen.
                 document.documentElement.requestFullscreen().catch(err => {
-                    console.log(`Error attempting to enable full-screen mode: ${err.message} (${err.name})`);
+                    console.log(`Gagal mode full-screen: ${err.message}`);
                 });
-
-                // Autoplay audio untuk pengalaman imersif
-                // Browser mungkin memblokir ini, tetapi patut dicoba setelah interaksi pengguna
-                audioPlayer.play().catch(e => console.log("Autoplay was prevented.", e));
             });
 
             // --- Logika Timestamp ---
@@ -351,10 +355,9 @@
                 }
             }
 
+            // Listener cadangan jika audio dijeda lalu diputar lagi
             audioPlayer.addEventListener('play', () => {
-                if (!isApiInitialized) {
-                    initializeAudioApi();
-                } else if (audioContext.state === 'suspended') {
+                if (isApiInitialized && audioContext.state === 'suspended') {
                     audioContext.resume();
                 }
             });
