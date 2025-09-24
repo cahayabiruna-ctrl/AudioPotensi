@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kekuatan Daftar Nama - Deka Sonjaya</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-color: #26a69a; /* Teal Accent */
+            --primary-hover: #00796b;
+            --background-color: #121212;
+            --container-bg: #1e1e1e;
+            --text-primary: #e0e0e0;
+            --text-secondary: #a0a0a0;
+            --border-color: #333333;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            --highlight-bg: rgba(38, 166, 154, 0.1);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.7;
+            color: var(--text-primary);
+            background-color: var(--background-color);
+            margin: 0;
+            padding: 20px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            background-color: var(--container-bg);
+            padding: 40px 50px;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 2.8em;
+            font-weight: 700;
+            margin: 0;
+            color: #ffffff;
+        }
+
+        .speaker-info {
+            font-size: 1.2em;
+            color: var(--text-secondary);
+            margin-top: 10px;
+        }
+
+        .audio-player-section {
+            background-color: #242424;
+            border-radius: 12px;
+            padding: 30px;
+            margin: 40px 0;
+            border: 1px solid var(--border-color);
+        }
+
+        #visualizer {
+            width: 100%;
+            height: 120px;
+            display: block;
+            margin-bottom: 25px;
+        }
+
+        audio {
+            width: 100%;
+            outline: none;
+        }
+
+        h2 {
+            font-size: 1.8em;
+            font-weight: 600;
+            color: #ffffff;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+        }
+
+        .timestamp-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .timestamp-list li {
+            display: flex;
+            align-items: center;
+            padding: 18px 15px;
+            border-bottom: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+            border-radius: 8px;
+        }
+        
+        .timestamp-list li:last-child {
+            border-bottom: none;
+        }
+
+        .timestamp-list li:hover {
+            background-color: #2c2c2c;
+        }
+
+        .timestamp-list li.active {
+            background-color: var(--highlight-bg);
+            font-weight: 500;
+        }
+        
+        .timestamp-list li.active .timestamp-icon,
+        .timestamp-list li.active .timestamp-time,
+        .timestamp-list li.active .timestamp-desc {
+            color: var(--primary-color);
+        }
+
+        .timestamp-icon {
+            font-size: 1.1em;
+            color: var(--text-secondary);
+            width: 30px;
+            text-align: center;
+            margin-right: 15px;
+            transition: color 0.2s ease;
+        }
+
+        .timestamp-time {
+            font-weight: 600;
+            color: var(--text-secondary);
+            width: 80px;
+            flex-shrink: 0;
+            transition: color 0.2s ease;
+        }
+
+        .timestamp-desc {
+            color: var(--text-secondary);
+            flex-grow: 1;
+            transition: color 0.2s ease;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            font-size: 0.9em;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Kekuatan Daftar Nama</h1>
+            <p class="speaker-info">Sebuah Sesi Motivasi oleh Deka Sonjaya</p>
+        </header>
+
+        <section class="audio-player-section">
+            <canvas id="visualizer"></canvas>
+            <audio id="audioPlayer" controls crossorigin="anonymous">
+                <source src="daftar_nama(2).mp3" type="audio/mpeg">
+                Browser Anda tidak mendukung elemen audio.
+            </audio>
+        </section>
+
+        <section class="transcript-section">
+            <h2>Babak & Penanda Waktu</h2>
+            <ul class="timestamp-list" id="timestamps">
+                <li data-time="0"><i class="timestamp-icon fa-solid fa-circle-play"></i><span class="timestamp-time">00:00</span> <span class="timestamp-desc">Pembukaan dan Salam Semangat</span></li>
+                <li data-time="42"><i class="timestamp-icon fa-solid fa-lightbulb"></i><span class="timestamp-time">00:42</span> <span class="timestamp-desc">Pengenalan Topik Utama: <strong>Daftar Nama</strong></span></li>
+                <li data-time="71"><i class="timestamp-icon fa-solid fa-map-location-dot"></i><span class="timestamp-time">01:11</span> <span class="timestamp-desc">Paradigma Baru: Daftar Nama sebagai Peta Harta Karun</span></li>
+                <li data-time="110"><i class="timestamp-icon fa-solid fa-pen-ruler"></i><span class="timestamp-time">01:50</span> <span class="timestamp-desc">Mengapa Daftar Nama <strong>HARUS Ditulis</strong></span></li>
+                <li data-time="152"><i class="timestamp-icon fa-solid fa-brain"></i><span class="timestamp-time">02:32</span> <span class="timestamp-desc">Membunuh Monster Bernama <em>Mental Block</em></span></li>
+                <li data-time="171"><i class="timestamp-icon fa-solid fa-bullseye"></i><span class="timestamp-time">02:51</span> <span class="timestamp-desc">4 Tujuan Strategis dari Daftar Nama</span></li>
+                <li data-time="272"><i class="timestamp-icon fa-solid fa-rocket"></i><span class="timestamp-time">04:32</span> <span class="timestamp-desc">Keuntungan Terbesar: Ledakan Kepercayaan Diri</span></li>
+                <li data-time="314"><i class="timestamp-icon fa-solid fa-users-gear"></i><span class="timestamp-time">05:14</span> <span class="timestamp-desc">Kekuatan Duplikasi untuk Pertumbuhan Tim</span></li>
+                <li data-time="343"><i class="timestamp-icon fa-solid fa-hand-fist"></i><span class="timestamp-time">05:43</span> <span class="timestamp-desc">Tantangan & Panggilan untuk Bertindak (Call to Action)</span></li>
+                <li data-time="418"><i class="timestamp-icon fa-solid fa-flag-checkered"></i><span class="timestamp-time">06:58</span> <span class="timestamp-desc">Salam Penutup</span></li>
+            </ul>
+        </section>
+
+        <footer>
+            <p>&copy; 2025 | Didesain untuk Pembelajaran & Motivasi.</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const audioPlayer = document.getElementById('audioPlayer');
+            const timestampItems = document.querySelectorAll('#timestamps li');
+            const canvas = document.getElementById('visualizer');
+            const canvasCtx = canvas.getContext('2d');
+
+            let audioContext;
+            let analyser;
+            let isApiInitialized = false;
+
+            // --- Timestamp Click & Highlight Logic ---
+            timestampItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    const time = this.getAttribute('data-time');
+                    audioPlayer.currentTime = time;
+                    audioPlayer.play(); // This will also trigger the visualizer setup
+                });
+            });
+
+            audioPlayer.addEventListener('timeupdate', function() {
+                const currentTime = audioPlayer.currentTime;
+                let activeItem = null;
+                // Find the last timestamp that is before the current time
+                for (let i = timestampItems.length - 1; i >= 0; i--) {
+                    const itemTime = parseInt(timestampItems[i].getAttribute('data-time'));
+                    if (currentTime >= itemTime) {
+                        activeItem = timestampItems[i];
+                        break;
+                    }
+                }
+                
+                timestampItems.forEach(item => item.classList.remove('active'));
+                if (activeItem) {
+                    activeItem.classList.add('active');
+                }
+            });
+
+            // --- Audio Visualizer Logic (REVISED & FIXED) ---
+            function initializeAudioApi() {
+                // Create audio context and nodes
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const source = audioContext.createMediaElementSource(audioPlayer);
+                analyser = audioContext.createAnalyser();
+
+                // Connect the nodes
+                source.connect(analyser);
+                analyser.connect(audioContext.destination);
+
+                // Setup analyser properties
+                analyser.fftSize = 256;
+                const bufferLength = analyser.frequencyBinCount;
+                const dataArray = new Uint8Array(bufferLength);
+                
+                isApiInitialized = true;
+                renderFrame(bufferLength, dataArray);
+            }
+            
+            function renderFrame(bufferLength, dataArray) {
+                // Loop the rendering
+                requestAnimationFrame(() => renderFrame(bufferLength, dataArray));
+
+                analyser.getByteFrequencyData(dataArray);
+
+                canvasCtx.clearRect(0, 0, canvas.width, canvas.height);
+
+                const barWidth = (canvas.width / bufferLength) * 1.5;
+                let x = 0;
+                
+                // Create a gradient for the bars
+                const gradient = canvasCtx.createLinearGradient(0, 0, 0, canvas.height);
+                gradient.addColorStop(0, '#26a69a');   // Teal top
+                gradient.addColorStop(1, '#004d40');   // Darker teal bottom
+                canvasCtx.fillStyle = gradient;
+
+                for (let i = 0; i < bufferLength; i++) {
+                    const barHeight = (dataArray[i] / 255) * canvas.height;
+                    canvasCtx.fillRect(x, canvas.height - barHeight, barWidth, barHeight);
+                    x += barWidth + 2;
+                }
+            }
+
+            // Event listener to initialize and resume the AudioContext
+            audioPlayer.addEventListener('play', () => {
+                if (!isApiInitialized) {
+                    initializeAudioApi();
+                } else if (audioContext.state === 'suspended') {
+                    // Resume the context if it was suspended by the browser
+                    audioContext.resume();
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
